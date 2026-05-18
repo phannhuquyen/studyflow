@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "851313142526",
+    "project_id": "studyflow-26f5f",
+    "storage_bucket": "studyflow-26f5f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:851313142526:android:35083cbbbcb492be5613af",
+        "android_client_info": {
+          "package_name": "com.example.studyflow"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "851313142526-bim4l3q81kdopvip8c9mjsuuuk4d1jif.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.studyflow",
+            "certificate_hash": "c2f112eda3e7e3159a759b50a9547c396041a432"
+          }
+        },
+        {
+          "client_id": "851313142526-7gigj5f8ur21t3ok82620uc4tv3jq5d3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCQsuAgZ2SpoJIOfn6DJuOCYE9iOsOhZJg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "851313142526-7gigj5f8ur21t3ok82620uc4tv3jq5d3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

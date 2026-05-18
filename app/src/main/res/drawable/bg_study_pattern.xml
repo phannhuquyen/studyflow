@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="800dp"
+    android:viewportWidth="400"
+    android:viewportHeight="800">
+
+    <!-- Pattern Background -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.1"
+        android:pathData="M40,60 L60,60 L60,80 L40,80 Z M140,120 L160,120 L160,140 L140,140 Z M240,40 L260,40 L260,60 L240,60 Z M340,150 L360,150 L360,170 L340,170 Z" />
+
+    <!-- Books -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.15"
+        android:pathData="M80,200 h25 v35 h-25 z M85,205 h15 v25 h-15 z M320,500 h25 v35 h-25 z M325,505 h15 v25 h-15 z" />
+
+    <!-- Graduation Caps -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.15"
+        android:pathData="M200,300 l15,-8 l15,8 l-15,8 z M200,300 v10 M50,550 l15,-8 l15,8 l-15,8 z" />
+
+    <!-- Pencils -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.15"
+        android:pathData="M300,100 l15,-15 l5,5 l-15,15 z M100,700 l15,-15 l5,5 l-15,15 z" />
+
+    <!-- Atoms / Science -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.15"
+        android:pathData="M50,100 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0 M250,650 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0" />
+
+    <!-- Light Bulbs -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.15"
+        android:pathData="M350,300 a10,10 0 1,1 20,0 c0,6 -3,10 -3,14 h-14 c0,-4 -3,-8 -3,-14 M150,450 a10,10 0 1,1 20,0 c0,6 -3,10 -3,14 h-14" />
+
+    <!-- Open Books -->
+    <path
+        android:fillColor="#0D47A1"
+        android:alpha="0.15"
+        android:pathData="M200,750 q10,-10 20,0 q10,-10 20,0 v20 q-10,-10 -20,0 q-10,-10 -20,0 z" />
+
+</vector>
