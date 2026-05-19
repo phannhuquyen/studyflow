@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_home"
+        android:icon="@drawable/ic_home"
+        android:title="Trang chủ"/>
+
+    <item
+        android:id="@+id/nav_schedule"
+        android:icon="@drawable/ic_calendar"
+        android:title="Kế hoạch"/>
+
+    <item
+        android:id="@+id/nav_focus"
+        android:icon="@drawable/ic_focus"
+        android:title="Tập trung"/>
+
+    <item
+        android:id="@+id/nav_document"
+        android:icon="@drawable/ic_folder"
+        android:title="Tài liệu"/>
+    <item
+        android:id="@+id/nav_more"
+        android:title="Khác"
+        android:icon="@drawable/ic_more"/>
+</menu>
