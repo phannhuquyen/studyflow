@@ -1,5 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+
+    <!-- PRIMARY -->
+
+    <color name="primary">#1D4ED8</color>
+    <color name="primary_dark">#1E40AF</color>
+
+    <!-- SECONDARY -->
+
+    <color name="purple">#7C3AED</color>
+
+    <!-- BACKGROUND -->
+
+    <color name="background">#F5F5F5</color>
+
+    <!-- TEXT -->
+
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#6B7280</color>
+
+    <!-- WHITE -->
+
+    <color name="white">#FFFFFF</color>
+
+    <!-- BORDER -->
+
+    <color name="border">#E5E7EB</color>
+
+    <!-- SUCCESS -->
+
+    <color name="green">#16A34A</color>
+
+    <!-- WARNING -->
+
+    <color name="red">#DC2626</color>
+
 </resources>
