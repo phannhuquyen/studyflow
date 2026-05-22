@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -15,9 +15,7 @@
         android:textSize="28sp"
         android:textStyle="bold"
         android:textColor="@color/primary"
-        android:layout_marginBottom="24dp"/>
-
-    <!-- PROFILE -->
+        android:layout_marginBottom="24dp" />
 
     <LinearLayout
         android:id="@+id/layoutProfile"
@@ -27,23 +25,22 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
         android:background="@drawable/bg_card"
-        android:layout_marginBottom="16dp">
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true">
 
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@drawable/ic_profile"/>
+            android:src="@drawable/ic_profile" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Hồ sơ"
             android:textSize="18sp"
-            android:layout_marginStart="16dp"/>
-
+            android:layout_marginStart="16dp" />
     </LinearLayout>
-
-    <!-- SETTING -->
 
     <LinearLayout
         android:id="@+id/layoutSetting"
@@ -52,20 +49,48 @@
         android:orientation="horizontal"
         android:gravity="center_vertical"
         android:paddingHorizontal="16dp"
-        android:background="@drawable/bg_card">
+        android:background="@drawable/bg_card"
+        android:layout_marginBottom="16dp"
+        android:clickable="true"
+        android:focusable="true">
 
         <ImageView
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:src="@drawable/ic_setting"/>
+            android:src="@drawable/ic_setting" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Cài đặt"
             android:textSize="18sp"
-            android:layout_marginStart="16dp"/>
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
 
+    <LinearLayout
+        android:id="@+id/layoutStats"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp"
+        android:background="@drawable/bg_card"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_leaf"
+            app:tint="#7C3AED" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Thống kê tập trung"
+            android:textSize="18sp"
+            android:layout_marginStart="16dp"
+            android:textColor="#1E293B"/>
     </LinearLayout>
 
 </LinearLayout>
