@@ -11,7 +11,10 @@
         android:id="@+id/nav_schedule"
         android:icon="@drawable/ic_calendar"
         android:title="Kế hoạch"/>
-
+    <item
+        android:id="@+id/nav_groups"
+        android:title="Nhóm"
+        android:icon="@drawable/ic_group"/>
     <item
         android:id="@+id/nav_focus"
         android:icon="@drawable/ic_focus"
@@ -25,4 +28,5 @@
         android:id="@+id/nav_more"
         android:title="Khác"
         android:icon="@drawable/ic_more"/>
+
 </menu>

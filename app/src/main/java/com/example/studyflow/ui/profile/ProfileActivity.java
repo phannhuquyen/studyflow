@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
 import com.example.studyflow.R;
+import com.example.studyflow.viewmodel.ProfileViewModel;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.material.button.MaterialButton;
@@ -20,6 +21,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import android.content.Intent;
 import com.example.studyflow.ui.auth.LoginActivity;
 import androidx.appcompat.app.AlertDialog;
+import androidx.lifecycle.ViewModelProvider;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -31,9 +33,9 @@ public class ProfileActivity extends AppCompatActivity {
     private TextView tvStreak, tvHours, tvFocus;
 
     private MaterialButton btnEdit;
-
-    private FirebaseFirestore db;
     private MaterialButton btnLogout;
+
+    private ProfileViewModel viewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,9 +44,17 @@ public class ProfileActivity extends AppCompatActivity {
 
         initViews();
 
-        db = FirebaseFirestore.getInstance();
+        viewModel =
+                new ViewModelProvider(this)
+                        .get(ProfileViewModel.class);
 
-        loadUserData();
+        observeUser();
+
+        String uid =
+                FirebaseAuth.getInstance()
+                        .getUid();
+
+        viewModel.loadUser(uid);
 
         imgBack.setOnClickListener(v -> finish());
 
@@ -112,20 +122,6 @@ public class ProfileActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        loadUserData();
-    }
-
-    private void loadUserData() {
-
-        FirebaseUser user =
-                FirebaseAuth.getInstance().getCurrentUser();
-
-        if (user == null) return;
-
-        db.collection("users")
-                .document(user.getUid())
-                .get()
-                .addOnSuccessListener(this::setUserData);
     }
 
     private void setUserData(DocumentSnapshot document) {
@@ -202,5 +198,13 @@ public class ProfileActivity extends AppCompatActivity {
                 .placeholder(R.drawable.ic_profile)
                 .error(R.drawable.ic_profile)
                 .into(imgAvatar);
+    }
+
+    private void observeUser() {
+
+        viewModel.userLiveData.observe(
+                this,
+                this::setUserData
+        );
     }
 }

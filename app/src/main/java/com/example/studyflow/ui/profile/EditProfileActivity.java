@@ -15,6 +15,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 import com.example.studyflow.R;
+import com.example.studyflow.utils.ToastUtils;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.textfield.TextInputEditText;
@@ -265,21 +266,19 @@ public class EditProfileActivity extends AppCompatActivity {
                 .update(updates)
                 .addOnSuccessListener(unused -> {
 
-                    Toast.makeText(
+                    ToastUtils.show(
                             this,
-                            "Cập nhật thành công",
-                            Toast.LENGTH_SHORT
-                    ).show();
+                            "Cập nhật thành công"
+                    );
 
                     finish();
                 })
                 .addOnFailureListener(e -> {
 
-                    Toast.makeText(
+                    ToastUtils.show(
                             this,
-                            e.getMessage(),
-                            Toast.LENGTH_SHORT
-                    ).show();
+                            e.getMessage()
+                    );
                 });
     }
 }

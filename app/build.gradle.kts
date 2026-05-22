@@ -46,8 +46,11 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.2.0")
 
     implementation("com.github.bumptech.glide:glide:4.16.0")
+    implementation(libs.firebase.messaging)
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
     implementation("com.google.android.material:material:1.11.0")
+
+    implementation("com.google.firebase:firebase-storage:21.0.1")
 
     implementation(libs.appcompat)
     implementation(libs.material)

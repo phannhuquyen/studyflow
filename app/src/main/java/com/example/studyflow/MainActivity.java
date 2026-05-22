@@ -4,12 +4,16 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
 
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.messaging.FirebaseMessaging;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
 import com.example.studyflow.ui.document.DocumentFragment;
 import com.example.studyflow.ui.focus.FocusFragment;
+import com.example.studyflow.ui.groups.GroupsFragment;
 import com.example.studyflow.ui.home.HomeFragment;
 import com.example.studyflow.ui.profile.ProfileActivity;
 import com.example.studyflow.ui.schedule.ScheduleFragment;
@@ -27,6 +31,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        saveFcmToken();
 
         initViews();
 
@@ -56,6 +62,10 @@ public class MainActivity extends AppCompatActivity {
 
                 fragment = new MoreFragment();
             }
+            else if (item.getItemId() == R.id.nav_groups) {
+
+                fragment = new GroupsFragment();
+            }
 
             if (fragment != null) {
 
@@ -64,6 +74,17 @@ public class MainActivity extends AppCompatActivity {
 
             return true;
         });
+        String openFragment =
+                getIntent().getStringExtra("openFragment");
+
+        if (openFragment != null
+                && openFragment.equals("groups")) {
+
+            bottomNav.setSelectedItemId(
+                    R.id.nav_groups
+            );
+        }
+
 
     }
 
@@ -77,6 +98,23 @@ public class MainActivity extends AppCompatActivity {
                 .beginTransaction()
                 .replace(R.id.fragmentContainer, fragment)
                 .commit();
+    }
+    private void saveFcmToken() {
+
+        String uid =
+                FirebaseAuth.getInstance().getUid();
+
+        if (uid == null) return;
+
+        FirebaseMessaging.getInstance()
+                .getToken()
+                .addOnSuccessListener(token -> {
+
+                    FirebaseFirestore.getInstance()
+                            .collection("users")
+                            .document(uid)
+                            .update("fcmToken", token);
+                });
     }
 
 }
