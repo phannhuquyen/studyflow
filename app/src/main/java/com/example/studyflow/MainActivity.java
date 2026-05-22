@@ -28,9 +28,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        com.example.studyflow.ui.schedule.NotificationHelper.createNotificationChannel(this);
+
         initViews();
 
         replaceFragment(new HomeFragment());
+        checkUpcomingDeadlines();
 
         bottomNav.setOnItemSelectedListener(item -> {
 
@@ -77,6 +80,35 @@ public class MainActivity extends AppCompatActivity {
                 .beginTransaction()
                 .replace(R.id.fragmentContainer, fragment)
                 .commit();
+    }
+
+    private void checkUpcomingDeadlines() {
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null) return;
+        
+        com.example.studyflow.data.repo.ScheduleRepository repo = new com.example.studyflow.data.repo.ScheduleRepository();
+        long now = System.currentTimeMillis();
+        long tomorrow = now + (24 * 60 * 60 * 1000L);
+        
+        repo.getSchedulesByUserId(user.getUid()).addOnSuccessListener(queryDocumentSnapshots -> {
+            boolean hasUpcoming = false;
+            for (com.google.firebase.firestore.DocumentSnapshot doc : queryDocumentSnapshots) {
+                com.example.studyflow.data.model.Schedule schedule = doc.toObject(com.example.studyflow.data.model.Schedule.class);
+                if (schedule != null && schedule.getType() != com.example.studyflow.data.model.Schedule.ScheduleType.LECTURE) {
+                    if (schedule.getDate() >= now && schedule.getDate() <= tomorrow) {
+                        hasUpcoming = true;
+                        break;
+                    }
+                }
+            }
+            if (hasUpcoming) {
+                com.google.android.material.badge.BadgeDrawable badge = bottomNav.getOrCreateBadge(R.id.nav_schedule);
+                badge.setVisible(true);
+                badge.setBackgroundColor(getResources().getColor(R.color.schedule_deadline, null));
+            } else {
+                bottomNav.removeBadge(R.id.nav_schedule);
+            }
+        });
     }
 
 }

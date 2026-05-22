@@ -36,4 +36,13 @@
 
     <color name="red">#DC2626</color>
 
+    <!-- SCHEDULE -->
+
+    <color name="schedule_lecture">#4A90D9</color>
+    <color name="schedule_exam">#E53935</color>
+    <color name="schedule_deadline">#FF6F00</color>
+    <color name="schedule_selected_day">#1A237E</color>
+    <color name="schedule_tab_selected">#5C6BC0</color>
+    <color name="schedule_tab_text">#FFFFFF</color>
+
 </resources>

@@ -14,7 +14,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.studyflow"
-        minSdk = 25
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -58,4 +58,5 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
     implementation("com.google.android.material:material:1.12.0")
+    implementation("com.kizitonwose.calendar:view:2.5.0")
 }

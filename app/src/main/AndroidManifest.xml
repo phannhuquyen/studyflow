@@ -3,7 +3,10 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -53,6 +56,13 @@
             android:name=".ui.setting.SettingActivity"
             android:exported="false" />
         <activity android:name=".ui.profile.EditProfileActivity" />
+        <!-- SCHEDULE -->
+        <activity
+            android:name=".ui.schedule.AddScheduleActivity"
+            android:exported="false" />
+        <receiver
+            android:name=".ui.schedule.ScheduleAlarmReceiver"
+            android:exported="false" />
 
     </application>
 
