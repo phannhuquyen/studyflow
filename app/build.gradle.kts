@@ -58,4 +58,14 @@ dependencies {
     androidTestImplementation(libs.espresso.core)
 
     implementation("com.google.android.material:material:1.12.0")
+
+    implementation ("com.github.PhilJay:MPAndroidChart:v3.1.0")
+
+    // Nền tảng Firebase BOM (giúp đồng bộ hóa phiên bản các dịch vụ Firebase)
+    // ĐÚNG (Cú pháp Kotlin DSL)
+    implementation(platform("com.google.firebase:firebase-bom:33.1.0"))
+
+    // Thư viện Firebase Realtime Database & Firebase Auth
+    implementation ("com.google.firebase:firebase-database")
+    implementation ("com.google.firebase:firebase-auth")
 }
